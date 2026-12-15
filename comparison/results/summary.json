@@ -1,0 +1,82 @@
+{
+ "fasterrcnn_r101": {
+  "val": 0.4486324645294636,
+  "shift": 0.3086693261082009,
+  "epochs": 16,
+  "best_epoch": 11,
+  "stopped_by": "early_stopping",
+  "minutes": 54.6
+ },
+ "fasterrcnn_r50_v2": {
+  "val": 0.3906333488005235,
+  "shift": 0.2365154537264956,
+  "epochs": 13,
+  "best_epoch": 8,
+  "stopped_by": "early_stopping",
+  "minutes": 55.2
+ },
+ "fasterrcnn_r50": {
+  "val": 0.4419567454239794,
+  "shift": 0.3222474054210357,
+  "epochs": 16,
+  "best_epoch": 11,
+  "stopped_by": "early_stopping",
+  "minutes": 43.7
+ },
+ "retinanet_r50_v2": {
+  "val": 0.29108543125597913,
+  "shift": 0.17680331395585266,
+  "epochs": 16,
+  "best_epoch": 13,
+  "stopped_by": "max_epochs",
+  "minutes": 37.4
+ },
+ "fcos_r50": {
+  "val": 0.3819061427625619,
+  "shift": 0.2087748482263353,
+  "epochs": 16,
+  "best_epoch": 14,
+  "stopped_by": "max_epochs",
+  "minutes": 35.4
+ },
+ "retinanet_r50": {
+  "val": 0.2827520911777904,
+  "shift": 0.2069141657779802,
+  "epochs": 16,
+  "best_epoch": 13,
+  "stopped_by": "max_epochs",
+  "minutes": 39.7
+ },
+ "fasterrcnn_mobilenet": {
+  "val": 0.1701441879590164,
+  "shift": 0.10938815452578841,
+  "epochs": 16,
+  "best_epoch": 13,
+  "stopped_by": "max_epochs",
+  "minutes": 21.5
+ },
+ "ssdlite_mobilenet": {
+  "val": 0.09181079412564966,
+  "shift": 0.06034752944148252,
+  "epochs": 16,
+  "best_epoch": 13,
+  "stopped_by": "max_epochs",
+  "minutes": 28.0
+ },
+ "ssd300_vgg16": {
+  "val": 0.1806688519801385,
+  "shift": 0.1396185550144175,
+  "epochs": 16,
+  "best_epoch": 15,
+  "stopped_by": "max_epochs",
+  "minutes": 23.0
+ },
+ "retinanet_r101": {
+  "val": 0.23783521774306576,
+  "shift": 0.179965178023635,
+  "epochs": 16,
+  "best_epoch": 13,
+  "stopped_by": "max_epochs",
+  "minutes": 135.9
+ }
+}
