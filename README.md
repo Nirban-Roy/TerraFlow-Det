@@ -24,16 +24,16 @@ A camera based obstacle detector for off-road scenes that also sets how careful 
 ## 🔄 How it works
 
 ```mermaid
-flowchart TD
-    A(["Camera image"]):::input --> B["DINOv2 with LoRA"]:::process
-    B --> C["Two scale features"]:::process
-    C --> D["Dense proposals"]:::process
-    C --> E[/"Terrain vector"/]:::data
-    D --> F["Flow matching decoder"]:::process
+flowchart LR
+    A(["Camera<br/>image"]):::input --> B["DINOv2<br/>with LoRA"]:::process
+    B --> C["Two scale<br/>features"]:::process
+    C --> D["Dense<br/>proposals"]:::process
+    C --> E[/"Terrain<br/>vector"/]:::data
+    D --> F["Flow matching<br/>decoder"]:::process
     E --> F
-    F --> G["SafeTerrain threshold"]:::safe
-    H[/"Calibration frames"/]:::data --> G
-    G --> I(["Obstacle boxes"]):::output
+    F --> G["SafeTerrain<br/>threshold"]:::safe
+    H[/"Calibration<br/>frames"/]:::data --> G
+    G --> I(["Obstacle<br/>boxes"]):::output
     classDef input fill:#4B1D6B,stroke:#26093F,color:#FFFFFF,stroke-width:2px,font-weight:bold
     classDef process fill:#8E2F8F,stroke:#4B1D6B,color:#FFFFFF,stroke-width:2px,font-weight:bold
     classDef data fill:#0F766E,stroke:#06403C,color:#FFFFFF,stroke-width:2px,font-weight:bold
@@ -45,32 +45,23 @@ flowchart TD
 
 You need a web browser and a free [Kaggle](https://www.kaggle.com) account, which gives you a GPU.
 
+**[⬇ Download the code as ZIP](https://github.com/Nirban-Roy/TerraFlow-Det/archive/refs/heads/main.zip)**
+
 ### Main model
 
-1. Get the code: press <img src="https://img.shields.io/badge/%3C%3E%20Code%20%E2%96%BE-1F883D?style=flat-square" alt="&lt;&gt; Code ▾" align="absmiddle" height="22"> and then <a href="https://github.com/Nirban-Roy/TerraFlow-Det/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download%20ZIP-57606A?style=flat-square" alt="Download ZIP" align="absmiddle" height="22"></a>. Unzip it.
-2. Log in to [kaggle.com](https://www.kaggle.com), press <img src="https://img.shields.io/badge/%2B%20Create-FFCB2F?style=flat-square" alt="+ Create" align="absmiddle" height="22"> then <img src="https://img.shields.io/badge/New%20Notebook-FFCB2F?style=flat-square" alt="New Notebook" align="absmiddle" height="22">.
-3. <img src="https://img.shields.io/badge/File-FFCB2F?style=flat-square" alt="File" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/%E2%86%92-57606A?style=flat-square" alt="then" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/Import%20Notebook-FFCB2F?style=flat-square" alt="Import Notebook" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/%E2%86%92-57606A?style=flat-square" alt="then" align="absmiddle" height="22"> `main_model/terraflow_det/terraflow-det-final-main.ipynb`
-4. <img src="https://img.shields.io/badge/%2B%20Add%20Input-FFCB2F?style=flat-square" alt="+ Add Input" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/%E2%86%92-57606A?style=flat-square" alt="then" align="absmiddle" height="22"> `arbazdevhive/rugd-dataset` and `arbazdevhive/rugd-mask`
-5. Session options: <img src="https://img.shields.io/badge/GPU%20T4%20x2-FFCB2F?style=flat-square" alt="GPU T4 x2" align="absmiddle" height="22"> and <img src="https://img.shields.io/badge/Internet%20on-FFCB2F?style=flat-square" alt="Internet on" align="absmiddle" height="22">
-6. <img src="https://img.shields.io/badge/Save%20Version-000000?style=flat-square" alt="Save Version" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/%E2%86%92-57606A?style=flat-square" alt="then" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/Save%20%26%20Run%20All%20%28Commit%29-FFCB2F?style=flat-square" alt="Save &amp; Run All (Commit)" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/%E2%86%92-57606A?style=flat-square" alt="then" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/Save-000000?style=flat-square" alt="Save" align="absmiddle" height="22">
-7. From the <img src="https://img.shields.io/badge/Output-FFCB2F?style=flat-square" alt="Output" align="absmiddle" height="22"> tab, download `results/ckpt.pt` and `rugd_boxes.json`.
+<img src="figures/run-main-model.svg" alt="1. Get the code: press &lt;&gt; Code ▾ and then Download ZIP. Unzip it. 2. Log in to kaggle.com, press + Create then New Notebook. 3. File → Import Notebook → main_model/terraflow_det/terraflow-det-final-main.ipynb 4. + Add Input → arbazdevhive/rugd-dataset and arbazdevhive/rugd-mask 5. Session options: GPU T4 x2 and Internet on 6. Save Version → Save &amp; Run All (Commit) → Save 7. From the Output tab, download results/ckpt.pt and rugd_boxes.json." width="640">
 
 ### Comparison models
 
-1. <img src="https://img.shields.io/badge/New%20Notebook-FFCB2F?style=flat-square" alt="New Notebook" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/%E2%86%92-57606A?style=flat-square" alt="then" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/Import%20Notebook-FFCB2F?style=flat-square" alt="Import Notebook" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/%E2%86%92-57606A?style=flat-square" alt="then" align="absmiddle" height="22"> `comparison/terraflow-det-final-compare.ipynb`
-2. Same inputs and settings, then <img src="https://img.shields.io/badge/Save%20%26%20Run%20All%20%28Commit%29-FFCB2F?style=flat-square" alt="Save &amp; Run All (Commit)" align="absmiddle" height="22">
+<img src="figures/run-comparison.svg" alt="1. New Notebook → Import Notebook → comparison/terraflow-det-final-compare.ipynb 2. Same inputs and settings, then Save &amp; Run All (Commit)" width="640">
 
 ### Transfer tests
 
-1. <img src="https://img.shields.io/badge/%2B%20Create-FFCB2F?style=flat-square" alt="+ Create" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/%E2%86%92-57606A?style=flat-square" alt="then" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/New%20Dataset-FFCB2F?style=flat-square" alt="New Dataset" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/%E2%86%92-57606A?style=flat-square" alt="then" align="absmiddle" height="22"> upload `ckpt.pt` and `rugd_boxes.json`, name it `terraflow-files`
-2. **GOOSE:** import `competitor/goose/terraflow-det-goose.ipynb`, add `terraflow-files`, run.
-3. **RELLIS-3D:** import `competitor/rellis-3d/terraflow-det-rellis-3d.ipynb`, add `terraflow-files` and `aryashekhar13/rellis-3d-offroad-nav-mirror`, run.
+<img src="figures/run-transfer.svg" alt="1. + Create → New Dataset → upload ckpt.pt and rugd_boxes.json, name it terraflow-files 2. GOOSE: import competitor/goose/terraflow-det-goose.ipynb, add terraflow-files, run. 3. RELLIS-3D: import competitor/rellis-3d/terraflow-det-rellis-3d.ipynb, add terraflow-files and aryashekhar13/rellis-3d-offroad-nav-mirror, run." width="640">
 
 ### SafeTerrain
 
-1. <img src="https://img.shields.io/badge/%2B%20Create-FFCB2F?style=flat-square" alt="+ Create" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/%E2%86%92-57606A?style=flat-square" alt="then" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/New%20Dataset-FFCB2F?style=flat-square" alt="New Dataset" align="absmiddle" height="22"> <img src="https://img.shields.io/badge/%E2%86%92-57606A?style=flat-square" alt="then" align="absmiddle" height="22"> upload the ZIP, name it `terraflow-code`
-2. New notebook with `terraflow-code`, `terraflow-files` and both RUGD datasets, GPU and internet on.
-3. Run this line in a cell:
+<img src="figures/run-safeterrain.svg" alt="1. + Create → New Dataset → upload the ZIP, name it terraflow-code 2. New notebook with terraflow-code, terraflow-files and both RUGD datasets, GPU and internet on. 3. Run this line in a cell:" width="640">
 
 ```python
 !python $(find /kaggle/input -name safeterrain.py)
